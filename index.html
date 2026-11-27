@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAMA &amp; ALGODÓN | Cestería Textil, Cursos e Insumos</title>
+
+    <!-- Tipografías artesanales y editoriales -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sand: '#F9F6F0',
+                        warmBeige: '#E6DEC8',
+                        terracotta: '#C86D51',
+                        terracottaDark: '#AE553A',
+                        olive: '#6B705C',
+                        oliveDark: '#525746',
+                        charcoal: '#2C2926',
+                        mutedBrown: '#6E665F',
+                        creamCard: '#FDFBF7'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #F9F6F0;
+            color: #2C2926;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .cotton-texture {
+            background-image: radial-gradient(rgba(44, 41, 38, 0.045) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F9F6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5CBB3;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C86D51;
+        }
+    </style>
+</head>
+<body class="cotton-texture antialiased selection:bg-terracotta selection:text-white">
+
+    <!-- 1. BARRA DE ANUNCIO SUPERIOR ESTILO TIENDANUBE -->
+    <div class="bg-charcoal text-sand text-xs py-2.5 px-4 text-center tracking-wide font-medium">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-terracotta"></span>
+            <span>Envíos a todo el país • <strong>Gratis desde $85.000</strong></span>
+            <span class="hidden sm:inline text-sand/40">|</span>
+            <span>3 cuotas sin interés o <strong>15% OFF</strong> por transferencia</span>
+        </div>
+    </div>
+
+    <!-- 2. BARRA DE NAVEGACIÓN -->
+    <header class="sticky top-0 z-40 bg-sand/95 backdrop-blur-md border-b border-warmBeige">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+                <!-- Botón menú móvil -->
+                <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-charcoal hover:bg-warmBeige/60 transition" aria-label="Abrir menú de navegación">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+
+                <!-- Logo Artesanal -->
+                <a href="#inicio" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+                    <div class="w-10 h-10 rounded-full bg-warmBeige/80 border border-terracotta/30 flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 text-terracotta" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                            <path d="M18 18m-2 0a2 2 0 1 0 4 0a4 4 0 1 0 -8 0a6 6 0 1 0 12 0a8 8 0 1 0 -16 0a10 10 0 1 0 20 0a12 12 0 1 0 -24 0"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-charcoal leading-none">TRAMA &amp; ALGODÓN</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-olive font-semibold mt-0.5">Cestería Textil</span>
+                    </div>
+                </a>
+
+                <!-- Navegación Desktop -->
+                <nav class="hidden md:flex items-center space-x-7">
+                    <a href="#inicio" class="text-sm font-medium text-charcoal hover:text-terracotta transition">Inicio</a>
+                    <a href="#catalogo" class="text-sm font-medium text-charcoal hover:text-terracotta transition">Catálogo</a>
+                    <a href="#cursos" class="text-sm font-medium text-charcoal hover:text-terracotta transition">Cursos</a>
+                    <a href="#sogas" class="text-sm font-medium text-charcoal hover:text-terracotta transition">Sogas de Algodón</a>
+                </nav>
+
+                <!-- Acciones Derecha: Link / Publicar + Carrito -->
+                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                    <button type="button" onclick="openPublishModal()" class="px-3.5 py-2 rounded-full bg-creamCard hover:bg-warmBeige/70 border border-warmBeige text-charcoal text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer" title="Obtener enlace y publicar tienda">
+                        <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                        </svg>
+                        <span class="hidden sm:inline">Enlace / Publicar</span>
+                        <span class="sm:hidden">Link</span>
+                    </button>
+
+                    <button type="button" onclick="toggleCart()" class="relative p-2.5 rounded-full bg-charcoal hover:bg-terracotta text-sand transition shadow-sm group cursor-pointer" aria-label="Abrir carrito de compras">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-terracotta text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center border border-sand transition-transform group-hover:scale-110">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-creamCard border-b border-warmBeige px-4 pt-2 pb-5 space-y-1.5 shadow-lg">
+            <a href="#inicio" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-warmBeige/50">Inicio</a>
+            <a href="#catalogo" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-warmBeige/50">Catálogo General</a>
+            <a href="#cursos" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-warmBeige/50">Cursos Online (Academia Trama)</a>
+            <a href="#sogas" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-warmBeige/50">Sogas de Algodón por Color</a>
+        </div>
+    </header>
+
+    <!-- 3. HERO BANNER CON SOPORTE VERTICAL / MÓVIL Y ESCRITORIO -->
+    <section id="inicio" class="relative overflow-hidden py-10 sm:py-16 lg:py-20 border-b border-warmBeige">
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-warmBeige/50 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-terracotta/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Texto Principal -->
+                <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-warmBeige/80 border border-warmBeige text-charcoal text-xs font-semibold tracking-wider uppercase">
+                        <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                        Cestería Textil • 100% Algodón
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-[1.08]">
+                        Sombreros, capelinas, cestas y platos en <span class="italic font-semibold text-terracotta">soga de algodón</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-mutedBrown max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Piezas artesanales tejidas en espiral con calidez natural. Comprá piezas listas para usar, aprendé a crearlas con nuestros cursos online o elegí tus sogas de algodón de colores.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1">
+                        <a href="#catalogo" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm shadow-md transition text-center">
+                            Explorar Catálogo
+                        </a>
+                        <a href="#sogas" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-creamCard hover:bg-warmBeige/60 text-charcoal border border-charcoal/20 font-semibold text-sm transition text-center">
+                            Ver Sogas de Colores
+                        </a>
+                    </div>
+
+                    <!-- Accesos rápidos a las 4 piezas estrella -->
+                    <div class="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-2xl mx-auto lg:mx-0">
+                        <button type="button" onclick="selectCatalogCategory('accesorios', 'sombrero')" class="p-3 rounded-2xl bg-creamCard border border-warmBeige hover:border-terracotta text-left transition cursor-pointer">
+                            <span class="block font-serif text-base font-bold text-charcoal">Sombreros</span>
+                            <span class="block text-[11px] text-mutedBrown">Piluso &amp; urbano</span>
+                        </button>
+                        <button type="button" onclick="selectCatalogCategory('accesorios', 'capelina')" class="p-3 rounded-2xl bg-creamCard border border-warmBeige hover:border-terracotta text-left transition cursor-pointer">
+                            <span class="block font-serif text-base font-bold text-charcoal">Capelinas</span>
+                            <span class="block text-[11px] text-mutedBrown">Ala ancha sol</span>
+                        </button>
+                        <button type="button" onclick="selectCatalogCategory('accesorios', 'cesta')" class="p-3 rounded-2xl bg-creamCard border border-warmBeige hover:border-terracotta text-left transition cursor-pointer">
+                            <span class="block font-serif text-base font-bold text-charcoal">Cestas</span>
+                            <span class="block text-[11px] text-mutedBrown">Hogar &amp; deco</span>
+                        </button>
+                        <button type="button" onclick="selectCatalogCategory('accesorios', 'plato')" class="p-3 rounded-2xl bg-creamCard border border-warmBeige hover:border-terracotta text-left transition cursor-pointer">
+                            <span class="block font-serif text-base font-bold text-charcoal">Platos de Sitio</span>
+                            <span class="block text-[11px] text-mutedBrown">Mesa artesanal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Vitrina Visual Vertical / Adaptable -->
+                <div class="lg:col-span-6">
+                    <div class="mx-auto max-w-md sm:max-w-lg bg-creamCard border border-warmBeige rounded-3xl p-4 sm:p-6 shadow-xl">
+                        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                            <!-- Card 1: Capelina & Sombrero -->
+                            <div class="rounded-2xl bg-sand border border-warmBeige/80 p-3 flex flex-col items-center text-center">
+                                <div class="w-full aspect-square flex items-center justify-center" id="hero-svg-1"></div>
+                                <span class="text-xs font-serif font-bold text-charcoal">Capelinas y Sombreros</span>
+                                <span class="text-[11px] text-mutedBrown">Livianos y firmes</span>
+                            </div>
+                            <!-- Card 2: Cestas -->
+                            <div class="rounded-2xl bg-sand border border-warmBeige/80 p-3 flex flex-col items-center text-center">
+                                <div class="w-full aspect-square flex items-center justify-center" id="hero-svg-2"></div>
+                                <span class="text-xs font-serif font-bold text-charcoal">Cestas Textiles</span>
+                                <span class="text-[11px] text-mutedBrown">Organización cálida</span>
+                            </div>
+                            <!-- Card 3: Platos de Sitio -->
+                            <div class="rounded-2xl bg-sand border border-warmBeige/80 p-3 flex flex-col items-center text-center">
+                                <div class="w-full aspect-square flex items-center justify-center" id="hero-svg-3"></div>
+                                <span class="text-xs font-serif font-bold text-charcoal">Platos de Sitio</span>
+                                <span class="text-[11px] text-mutedBrown">Sets y piezas únicas</span>
+                            </div>
+                            <!-- Card 4: Cursos & Sogas -->
+                            <div class="rounded-2xl bg-[#EFE8D8] border border-warmBeige p-3.5 flex flex-col justify-between text-left">
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded-full bg-olive/15 text-oliveDark text-[10px] font-bold uppercase mb-1.5">Taller &amp; Insumos</span>
+                                    <p class="font-serif text-base font-bold text-charcoal leading-snug">Aprendé y elegí tus sogas</p>
+                                </div>
+                                <div class="space-y-1.5 pt-2">
+                                    <a href="#cursos" class="block text-xs font-semibold text-terracotta hover:underline">→ Ver Cursos Online</a>
+                                    <a href="#sogas" class="block text-xs font-semibold text-charcoal hover:text-terracotta">→ Sogas de Colores</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CATÁLOGO FILTRABLE GENERAL -->
+    <section id="catalogo" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div class="space-y-2">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Tienda Online</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal">Catálogo Destacado</h2>
+                <p class="text-sm text-mutedBrown max-w-xl">
+                    Filtrá por categoría para ver piezas terminadas (sombreros, capelinas, cestas y platos de sitio), cursos online o sogas de algodón.
+                </p>
+            </div>
+            <div id="catalog-count-label" class="text-xs font-semibold text-mutedBrown bg-creamCard px-3.5 py-2 rounded-full border border-warmBeige self-start md:self-auto">
+                Mostrando ítems
+            </div>
+        </div>
+
+        <!-- Pestañas de Categoría Principales -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-5">
+            <button type="button" onclick="selectCatalogCategory('todos')" data-main-cat="todos" class="main-cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-charcoal text-sand shadow-xs transition cursor-pointer">
+                Todos
+            </button>
+            <button type="button" onclick="selectCatalogCategory('accesorios')" data-main-cat="accesorios" class="main-cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-creamCard text-charcoal border border-warmBeige hover:border-terracotta transition cursor-pointer">
+                Cestería &amp; Accesorios
+            </button>
+            <button type="button" onclick="selectCatalogCategory('cursos')" data-main-cat="cursos" class="main-cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-creamCard text-charcoal border border-warmBeige hover:border-terracotta transition cursor-pointer">
+                Cursos
+            </button>
+            <button type="button" onclick="selectCatalogCategory('sogas')" data-main-cat="sogas" class="main-cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-creamCard text-charcoal border border-warmBeige hover:border-terracotta transition cursor-pointer">
+                Sogas de Algodón
+            </button>
+        </div>
+
+        <!-- Subfiltros cuando está activa "Cestería & Accesorios" -->
+        <div id="subfilter-bar" class="hidden flex-wrap items-center gap-2 mb-8 p-3 rounded-2xl bg-creamCard border border-warmBeige">
+            <span class="text-xs font-semibold text-mutedBrown px-2">Piezas:</span>
+            <button type="button" onclick="setPieceSubfilter('all')" data-sub="all" class="sub-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-terracotta text-white transition cursor-pointer">
+                Todas las piezas
+            </button>
+            <button type="button" onclick="setPieceSubfilter('sombrero')" data-sub="sombrero" class="sub-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sand text-charcoal border border-warmBeige hover:border-terracotta transition cursor-pointer">
+                Sombreros
+            </button>
+            <button type="button" onclick="setPieceSubfilter('capelina')" data-sub="capelina" class="sub-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sand text-charcoal border border-warmBeige hover:border-terracotta transition cursor-pointer">
+                Capelinas
+            </button>
+            <button type="button" onclick="setPieceSubfilter('cesta')" data-sub="cesta" class="sub-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sand text-charcoal border border-warmBeige hover:border-terracotta transition cursor-pointer">
+                Cestas
+            </button>
+            <button type="button" onclick="setPieceSubfilter('plato')" data-sub="plato" class="sub-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sand text-charcoal border border-warmBeige hover:border-terracotta transition cursor-pointer">
+                Platos de Sitio
+            </button>
+        </div>
+
+        <!-- Grilla del Catálogo -->
+        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Renderizado por JS -->
+        </div>
+    </section>
+
+    <!-- 5. SECCIÓN DEDICADA: CURSOS ("ACADEMIA TRAMA") -->
+    <section id="cursos" class="py-16 sm:py-24 bg-[#EFE8D8] border-y border-warmBeige">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div class="max-w-2xl space-y-2.5">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-olive/15 text-oliveDark text-xs font-bold uppercase tracking-wider">
+                        Academia Trama
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal">Cursos para crear tus propias piezas</h2>
+                    <p class="text-sm sm:text-base text-mutedBrown leading-relaxed">
+                        Aprendé paso a paso cómo tejer y coser cestas, sombreros, capelinas y platos de sitio en soga de algodón. Revisá el temario de cada curso e inscribite con acceso inmediato.
+                    </p>
+                </div>
+                <div class="bg-creamCard rounded-2xl border border-warmBeige px-4 py-3 text-xs text-charcoal shrink-0">
+                    <p class="font-bold">Incluye guía de materiales y sogas</p>
+                    <p class="text-mutedBrown">Clases grabadas en HD + soporte por WhatsApp</p>
+                </div>
+            </div>
+
+            <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Renderizado por JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SECCIÓN DEDICADA: SOGAS DE ALGODÓN POR COLOR Y METRAJE -->
+    <section id="sogas" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-olive">Insumos para Tejer &amp; Coser</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal">Sogas de Algodón de Colores</h2>
+            <p class="text-sm sm:text-base text-mutedBrown">
+                Seleccioná un color en la paleta interactiva para ver su vista previa en vivo, elegí el largo del rollo (50m o 100m) y sumalo a tu pedido.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Panel Izquierdo: Vista Previa en Vivo + Selector -->
+            <div class="lg:col-span-5 bg-creamCard rounded-3xl border border-warmBeige p-6 sm:p-7 shadow-md space-y-5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Vista Previa Interactiva</span>
+                    <span id="rope-preview-code" class="text-xs font-semibold text-mutedBrown">Espesor 5mm / 8mm</span>
+                </div>
+
+                <!-- Lienzo SVG de Vista Previa Dinámica -->
+                <div class="rounded-2xl bg-sand border border-warmBeige p-5 flex flex-col items-center justify-center min-h-[210px]">
+                    <svg id="live-rope-svg" viewBox="0 0 220 140" class="w-48 h-32 transition-all duration-300">
+                        <ellipse cx="110" cy="70" rx="76" ry="44" fill="none" stroke="#D5CBB3" stroke-width="10"/>
+                        <ellipse id="preview-spiral-1" cx="110" cy="70" rx="60" ry="34" fill="none" stroke="#F2ECE1" stroke-width="9"/>
+                        <ellipse id="preview-spiral-2" cx="110" cy="70" rx="44" ry="24" fill="none" stroke="#F2ECE1" stroke-width="9"/>
+                        <ellipse id="preview-spiral-3" cx="110" cy="70" rx="28" ry="15" fill="none" stroke="#F2ECE1" stroke-width="9"/>
+                        <circle id="preview-center-dot" cx="110" cy="70" r="7" fill="#C86D51"/>
+                    </svg>
+                    <p id="rope-preview-name" class="font-serif text-2xl font-bold text-charcoal mt-1">Crudo Natural</p>
+                    <p id="rope-preview-desc" class="text-xs text-mutedBrown text-center mt-0.5">Algodón trenzado suave, ideal para todo tipo de trama.</p>
+                </div>
+
+                <!-- Selector de Metraje -->
+                <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-2">Elegí el largo del rollo:</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" id="length-btn-50" onclick="setRopeLength(50)" class="py-2.5 px-4 rounded-xl text-xs font-bold bg-charcoal text-sand border border-charcoal transition cursor-pointer">
+                            Rollo 50 metros
+                        </button>
+                        <button type="button" id="length-btn-100" onclick="setRopeLength(100)" class="py-2.5 px-4 rounded-xl text-xs font-bold bg-sand text-charcoal border border-warmBeige hover:border-terracotta transition cursor-pointer">
+                            Rollo 100 metros
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-warmBeige flex items-center justify-between">
+                    <div>
+                        <span class="block text-[11px] text-mutedBrown">Precio del rollo seleccionado</span>
+                        <span id="rope-preview-price" class="text-2xl font-bold text-charcoal">$14.500</span>
+                    </div>
+                    <button type="button" onclick="addSelectedRopeToCart()" class="px-6 py-3 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                        Agregar Soga
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel Derecho: Grilla de Colores Disponibles -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4" id="rope-swatches-grid">
+                <!-- Renderizado por JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-charcoal text-sand/90 pt-14 pb-10 border-t border-warmBeige/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-sand/15">
+                <div class="space-y-3">
+                    <span class="font-serif text-2xl font-bold tracking-wider text-white block">TRAMA &amp; ALGODÓN</span>
+                    <p class="text-xs text-sand/70 leading-relaxed">
+                        Tienda de cestería textil artesanal: sombreros, capelinas, cestas y platos de sitio en soga de algodón, cursos online y venta de insumos por rollo.
+                    </p>
+                </div>
+                <div class="space-y-2 text-xs text-sand/75">
+                    <h4 class="font-serif text-lg font-bold text-white mb-2">Secciones</h4>
+                    <p><a href="#catalogo" class="hover:text-terracotta transition">Catálogo de Piezas y Accesorios</a></p>
+                    <p><a href="#cursos" class="hover:text-terracotta transition">Academia Trama — Cursos Online</a></p>
+                    <p><a href="#sogas" class="hover:text-terracotta transition">Sogas de Algodón de Colores</a></p>
+                    <p><button type="button" onclick="openPublishModal()" class="hover:text-terracotta transition cursor-pointer">Cómo obtener enlace y publicar</button></p>
+                </div>
+                <div class="space-y-2 text-xs text-sand/75">
+                    <h4 class="font-serif text-lg font-bold text-white mb-2">Atención y Envíos</h4>
+                    <p>Envíos a todo el país • Gratis desde $85.000</p>
+                    <p>3 cuotas sin interés o 15% OFF por transferencia</p>
+                    <p class="text-sand/60 pt-1">Precios expresados en Pesos Argentinos ($ ARS)</p>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-sand/50 gap-2">
+                <span>© 2026 TRAMA &amp; ALGODÓN. Todos los derechos reservados.</span>
+                <span>Cestería Textil Artesanal</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST DE NOTIFICACIÓN -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-charcoal text-sand px-4 py-3 rounded-2xl shadow-2xl border border-terracotta/40 flex items-center gap-2.5 max-w-xs sm:max-w-sm">
+        <span class="w-6 h-6 rounded-full bg-terracotta text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+        <span id="toast-message" class="text-xs font-medium">Agregado al carrito</span>
+    </div>
+
+    <!-- CARRITO LATERAL DESPLEGABLE -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-charcoal/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-sand z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-warmBeige">
+        <div class="p-5 bg-creamCard border-b border-warmBeige flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <h3 class="font-serif text-2xl font-bold text-charcoal">Tu Carrito</h3>
+                <span id="drawer-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-warmBeige text-charcoal">0 ítems</span>
+            </div>
+            <button type="button" onclick="toggleCart()" class="p-2 rounded-full hover:bg-warmBeige/60 text-charcoal cursor-pointer" aria-label="Cerrar carrito">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+
+        <!-- Barra Envío Gratis -->
+        <div class="px-5 py-3 bg-[#EFE8D8] border-b border-warmBeige">
+            <p id="free-shipping-text" class="text-xs font-medium text-charcoal mb-1.5 text-center">
+                Envío gratis en compras superiores a <strong>$85.000</strong>
+            </p>
+            <div class="w-full h-2 bg-creamCard rounded-full overflow-hidden">
+                <div id="free-shipping-bar" class="h-full bg-olive transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Ítems -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+
+        <!-- Resumen Carrito -->
+        <div class="p-5 bg-creamCard border-t border-warmBeige space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-mutedBrown">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">$0</span>
+                </div>
+                <div class="flex justify-between text-xs text-olive font-semibold">
+                    <span>Transferencia (15% OFF)</span>
+                    <span id="cart-transfer-price">$0</span>
+                </div>
+                <div class="flex justify-between text-lg font-bold text-charcoal pt-2 border-t border-warmBeige">
+                    <span>Total</span>
+                    <span id="cart-total">$0</span>
+                </div>
+            </div>
+            <button type="button" id="checkout-btn" onclick="openCheckoutModal()" disabled class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracottaDark disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm shadow-md transition cursor-pointer">
+                Finalizar Pedido ($ ARS)
+            </button>
+        </div>
+    </aside>
+
+    <!-- MODAL DE TEMARIO / DETALLE DE CURSO -->
+    <div id="syllabus-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-xs">
+        <div class="bg-creamCard border border-warmBeige rounded-3xl max-w-lg w-full max-h-[88vh] overflow-y-auto shadow-2xl p-6 sm:p-7 relative animate-fade-in">
+            <button type="button" onclick="closeSyllabusModal()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-warmBeige/60 text-charcoal cursor-pointer" aria-label="Cerrar temario">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div id="syllabus-content" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- MODAL CHECKOUT SIMULADO -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-xs">
+        <div class="bg-creamCard border border-warmBeige rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative animate-fade-in">
+            <button type="button" onclick="closeCheckoutModal()" class="absolute top-5 right-5 p-2 rounded-full hover:bg-warmBeige/60 text-charcoal cursor-pointer" aria-label="Cerrar checkout">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div id="checkout-form-view">
+                <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Simulación de Compra</span>
+                <h3 class="font-serif text-3xl font-bold text-charcoal mt-1 mb-5">Datos de Pedido</h3>
+
+                <form onsubmit="submitSimulatedOrder(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-charcoal mb-1">Nombre y Apellido *</label>
+                        <input type="text" required placeholder="Ej. Valentina Gómez" class="w-full px-4 py-2.5 rounded-xl bg-sand border border-warmBeige text-sm focus:outline-none focus:border-terracotta">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-charcoal mb-1">Correo electrónico *</label>
+                            <input type="email" required placeholder="valentina@correo.com" class="w-full px-4 py-2.5 rounded-xl bg-sand border border-warmBeige text-sm focus:outline-none focus:border-terracotta">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-charcoal mb-1">Localidad / Provincia *</label>
+                            <input type="text" required placeholder="Ingeniero Maschwitz, Bs. As." class="w-full px-4 py-2.5 rounded-xl bg-sand border border-warmBeige text-sm focus:outline-none focus:border-terracotta">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-charcoal mb-2">Medio de pago</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-warmBeige bg-sand cursor-pointer">
+                                <span class="flex items-center gap-2 text-xs sm:text-sm font-medium text-charcoal">
+                                    <input type="radio" name="checkout-pay" value="transfer" checked onchange="refreshCheckoutTotals()" class="accent-terracotta">
+                                    Transferencia Bancaria
+                                </span>
+                                <span class="text-xs font-bold text-olive bg-olive/15 px-2 py-0.5 rounded-full">15% OFF</span>
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-warmBeige bg-sand cursor-pointer">
+                                <span class="flex items-center gap-2 text-xs sm:text-sm font-medium text-charcoal">
+                                    <input type="radio" name="checkout-pay" value="card" onchange="refreshCheckoutTotals()" class="accent-terracotta">
+                                    Tarjeta / Mercado Pago
+                                </span>
+                                <span class="text-xs text-mutedBrown font-semibold">3 cuotas s/interés</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-[#EFE8D8] space-y-1.5 text-sm">
+                        <div class="flex justify-between text-xs text-mutedBrown">
+                            <span>Envío estimado:</span>
+                            <span id="checkout-shipping-label" class="font-semibold text-charcoal">$0</span>
+                        </div>
+                        <div class="flex justify-between font-bold text-base text-charcoal pt-1.5 border-t border-warmBeige">
+                            <span>Total estimado:</span>
+                            <span id="checkout-total-label" class="text-terracotta">$0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm shadow-lg transition cursor-pointer">
+                        Confirmar Pedido Simulado
+                    </button>
+                </form>
+            </div>
+
+            <div id="checkout-success-view" class="hidden text-center py-5 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-olive/20 text-olive mx-auto flex items-center justify-center text-3xl font-bold">✓</div>
+                <h3 class="font-serif text-3xl font-bold text-charcoal">¡Pedido simulado registrado!</h3>
+                <p class="text-sm text-mutedBrown max-w-sm mx-auto">
+                    Número de orden de prueba: <strong id="checkout-order-code" class="text-charcoal">#TA-1000</strong>. Este flujo es una simulación interactiva dentro de la tienda.
+                </p>
+                <button type="button" onclick="resetAfterOrder()" class="px-7 py-3 rounded-full bg-charcoal text-sand text-xs font-bold hover:bg-terracotta transition cursor-pointer">
+                    Volver a la tienda
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AYUDA: PUBLICAR / COMPARTIR TIENDA -->
+    <div id="publish-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-xs">
+        <div class="bg-creamCard border border-warmBeige rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-7 relative animate-fade-in">
+            <button type="button" onclick="closePublishModal()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-warmBeige/60 text-charcoal cursor-pointer" aria-label="Cerrar modal de publicación">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Enlace y Publicación</span>
+            <h3 class="font-serif text-3xl font-bold text-charcoal mt-1 mb-3">Cómo obtener un link directo</h3>
+            <p class="text-xs sm:text-sm text-mutedBrown leading-relaxed mb-4">
+                Esta tienda está contenida en un único archivo HTML autosuficiente (<code class="bg-sand px-1.5 py-0.5 rounded border border-warmBeige">index.html</code>). Para tener una URL pública que puedas compartir por WhatsApp o Instagram:
+            </p>
+
+            <div class="space-y-3 text-xs sm:text-sm">
+                <div class="p-4 rounded-2xl bg-sand border border-warmBeige space-y-1">
+                    <p class="font-bold text-charcoal">1. Descargá el archivo HTML desde el editor</p>
+                    <p class="text-mutedBrown">Guardá el código como <code class="text-charcoal font-semibold">index.html</code> en tu computadora o teléfono.</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-sand border border-warmBeige space-y-1">
+                    <p class="font-bold text-charcoal">2. Subilo gratis en minutos con Netlify Drop o GitHub Pages</p>
+                    <p class="text-mutedBrown">
+                        • En <strong>Netlify Drop</strong> (app.netlify.com/drop): arrastrá la carpeta o archivo <code class="text-charcoal font-semibold">index.html</code> y te genera un enlace directo público al instante.<br>
+                        • En <strong>GitHub Pages</strong>: subí el <code class="text-charcoal font-semibold">index.html</code> a un repositorio público y activá Pages en <em>Settings &gt; Pages</em>.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-[#EFE8D8] border border-warmBeige space-y-2">
+                    <p class="font-bold text-charcoal">Ancla de sección actual:</p>
+                    <div class="flex items-center gap-2">
+                        <input id="share-link-input" type="text" readonly value="#catalogo — TRAMA & ALGODÓN" class="flex-1 px-3 py-2 rounded-xl bg-creamCard border border-warmBeige text-xs text-charcoal">
+                        <button type="button" onclick="copyShareHelper()" class="px-4 py-2 rounded-xl bg-charcoal hover:bg-terracotta text-sand text-xs font-semibold transition cursor-pointer">
+                            Copiar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ======================================================
+        // 1. CONSTANTES Y SVG ILUSTRATIVOS
+        // ======================================================
+        const FREE_SHIPPING_MIN = 85000;
+
+        const pieceSvgs = {
+            sombrero: `<svg viewBox="0 0 220 170" class="w-full h-full p-3"><path d="M40 120 Q110 138 180 120 L158 98 L62 98 Z" fill="#EFE8D8" stroke="#6B705C" stroke-width="2.5"/><path d="M64 98 L74 52 Q110 42 146 52 L156 98 Z" fill="#F9F6F0" stroke="#6B705C" stroke-width="2.5"/><line x1="69" y1="76" x2="151" y2="76" stroke="#C86D51" stroke-width="4"/><line x1="66" y1="88" x2="154" y2="88" stroke="#D5CBB3" stroke-width="2"/></svg>`,
+            capelina: `<svg viewBox="0 0 220 170" class="w-full h-full p-3"><ellipse cx="110" cy="112" rx="94" ry="26" fill="#F9F6F0" stroke="#C86D51" stroke-width="2.5"/><ellipse cx="110" cy="112" rx="76" ry="19" fill="none" stroke="#D5CBB3" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M66 106 C66 56, 154 56, 154 106" fill="#F9F6F0" stroke="#C86D51" stroke-width="2.5"/><path d="M68 93 Q110 102 152 93" fill="none" stroke="#C86D51" stroke-width="6.5"/></svg>`,
+            cesta: `<svg viewBox="0 0 220 170" class="w-full h-full p-3"><path d="M52 54 L168 54 L154 142 Q110 152 66 142 Z" fill="#F9F6F0" stroke="#2C2926" stroke-width="2.4"/><path d="M44 70 C32 70, 32 92, 55 92" fill="none" stroke="#6B705C" stroke-width="4" stroke-linecap="round"/><path d="M176 70 C188 70, 188 92, 165 92" fill="none" stroke="#6B705C" stroke-width="4" stroke-linecap="round"/><line x1="55" y1="74" x2="165" y2="74" stroke="#D5CBB3" stroke-width="2.5"/><line x1="59" y1="96" x2="161" y2="96" stroke="#C86D51" stroke-width="3.5"/><line x1="63" y1="118" x2="157" y2="118" stroke="#D5CBB3" stroke-width="2.5"/></svg>`,
+            plato: `<svg viewBox="0 0 220 170" class="w-full h-full p-3"><circle cx="110" cy="86" r="58" fill="#F9F6F0" stroke="#6B705C" stroke-width="4.5"/><circle cx="110" cy="86" r="45" fill="none" stroke="#D5CBB3" stroke-width="2"/><circle cx="110" cy="86" r="32" fill="none" stroke="#C86D51" stroke-width="2" stroke-dasharray="4 3"/><circle cx="110" cy="86" r="18" fill="none" stroke="#D5CBB3" stroke-width="2"/></svg>`
+        };
+
+        // ======================================================
+        // 2. DATOS DE PIEZAS, CURSOS Y SOGAS DE ALGODÓN
+        // ======================================================
+        const accessoryItems = [
+            {
+                id: 'acc-sombrero-1',
+                name: 'Sombrero Piluso "Brisa"',
+                pieceType: 'sombrero',
+                pieceLabel: 'Sombrero',
+                description: 'Sombrero liviano y flexible en soga de algodón trenzada, ideal para aire libre y viajes.',
+                price: 34900,
+                colors: ['Crudo Natural', 'Verde Salvia', 'Carbón'],
+                svg: pieceSvgs.sombrero,
+                badge: 'Sombrero'
+            },
+            {
+                id: 'acc-capelina-1',
+                name: 'Capelina Ala Ancha "Sol"',
+                pieceType: 'capelina',
+                pieceLabel: 'Capelina',
+                description: 'Ala amplia y caída suave en soga de algodón natural con detalle en terracota.',
+                price: 43500,
+                colors: ['Crudo / Terracota', 'Crudo / Mostaza', 'Arena'],
+                svg: pieceSvgs.capelina,
+                badge: 'Capelina'
+            },
+            {
+                id: 'acc-cesta-1',
+                name: 'Cesta Organizadora "Nido"',
+                pieceType: 'cesta',
+                pieceLabel: 'Cesta',
+                description: 'Cesta firme tejida en espiral con asas laterales para living, baño o plantas.',
+                price: 38000,
+                colors: ['Crudo Natural', 'Verde Salvia', 'Terracota'],
+                svg: pieceSvgs.cesta,
+                badge: 'Cesta'
+            },
+            {
+                id: 'acc-plato-1',
+                name: 'Set x4 Platos de Sitio "Trama"',
+                pieceType: 'plato',
+                pieceLabel: 'Plato de Sitio',
+                description: 'Cuatro platos de sitio circulares de 34cm de diámetro, cálidos y fáciles de limpiar.',
+                price: 49500,
+                colors: ['Crudo / Salvia', 'Crudo / Terracota', 'Crudo Clásico'],
+                svg: pieceSvgs.plato,
+                badge: 'Set x4'
+            }
+        ];
+
+        const coursesData = [
+            {
+                id: 'cur-cestas-platos',
+                title: 'Cestas y Platos de Sitio desde Cero',
+                level: 'Principiante',
+                duration: '6 módulos • 3.5 hs',
+                price: 29000,
+                summary: 'Aprendé a iniciar la espiral, regular la tensión de la soga y lograr bases planas y paredes firmes.',
+                syllabus: [
+                    'Módulo 1: Materiales, agujas, hilos y calibración de máquina familiar.',
+                    'Módulo 2: Inicio en espiral sin frunces y puntada zig-zag prolija.',
+                    'Módulo 3: Confección de platos de sitio e individuales de mesa.',
+                    'Módulo 4: Cambio de tono limpio y remate invisible.',
+                    'Módulo 5: Levantado de paredes para cestas organizadoras.',
+                    'Módulo 6: Colocación de manijas, terminaciones y cuidado de piezas.'
+                ]
+            },
+            {
+                id: 'cur-sombreros-capelinas',
+                title: 'Sombreros Piluso y Capelinas Artesanales',
+                level: 'Intermedio',
+                duration: '7 módulos • 4.5 hs',
+                price: 37500,
+                summary: 'Dominá curvas, copas y alas amplias en soga de algodón para crear sombreros y capelinas con calce cómodo.',
+                syllabus: [
+                    'Módulo 1: Toma de medidas y cálculo de diámetro según talle.',
+                    'Módulo 2: Construcción de la copa del sombrero piluso.',
+                    'Módulo 3: Transición suave hacia el ala y control de ondas.',
+                    'Módulo 4: Diseño de capelina de ala ancha con estructura liviana.',
+                    'Módulo 5: Combinación de colores en sogas de algodón.',
+                    'Módulo 6: Vaporizado, hormado y terminación profesional.'
+                ]
+            },
+            {
+                id: 'cur-pack-completo',
+                title: 'Pack Academia Trama Completo',
+                level: 'Todos los niveles',
+                duration: '13 módulos • 8 hs',
+                price: 54000,
+                summary: 'Incluye ambos cursos completos para dominar cestas, platos de sitio, sombreros y capelinas.',
+                syllabus: [
+                    'Incluye todos los módulos de Cestas y Platos de Sitio.',
+                    'Incluye todos los módulos de Sombreros y Capelinas.',
+                    'Guía de cálculo de metros de soga por proyecto.',
+                    'Acceso ilimitado a las clases grabadas.'
+                ]
+            }
+        ];
+
+        const ropeColors = [
+            {
+                id: 'col-crudo',
+                name: 'Crudo Natural',
+                hex: '#F2ECE1',
+                border: '#CBBFA6',
+                thickness: '5mm',
+                desc: 'Tono algodón sin teñir, versátil y luminoso.',
+                price50: 14500,
+                price100: 26800
+            },
+            {
+                id: 'col-terracota',
+                name: 'Terracota',
+                hex: '#C86D51',
+                border: '#A75238',
+                thickness: '5mm',
+                desc: 'Tierra cálida ideal para acentos y detalles artesanales.',
+                price50: 16200,
+                price100: 29900
+            },
+            {
+                id: 'col-mostaza',
+                name: 'Mostaza',
+                hex: '#D49B35',
+                border: '#B27E22',
+                thickness: '5mm',
+                desc: 'Dorado suave que aporta luz a cestas y accesorios.',
+                price50: 16200,
+                price100: 29900
+            },
+            {
+                id: 'col-salvia',
+                name: 'Verde Salvia',
+                hex: '#7A8B79',
+                border: '#5E6E5D',
+                thickness: '5mm',
+                desc: 'Verde botánico sereno, muy combinable con crudo.',
+                price50: 16200,
+                price100: 29900
+            },
+            {
+                id: 'col-carbon',
+                name: 'Carbón',
+                hex: '#2E2B28',
+                border: '#191715',
+                thickness: '8mm',
+                desc: 'Gris oscuro profundo para contrastes modernos.',
+                price50: 18900,
+                price100: 34900
+            },
+            {
+                id: 'col-arcilla',
+                name: 'Rosa Arcilla',
+                hex: '#CFA199',
+                border: '#B1837B',
+                thickness: '5mm',
+                desc: 'Rosa empolvado delicado para capelinas y deco.',
+                price50: 16200,
+                price100: 29900
+            }
+        ];
+
+        // ======================================================
+        // 3. ESTADO DE LA APLICACIÓN
+        // ======================================================
+        let activeMainCategory = 'todos';
+        let activePieceSubfilter = 'all';
+        let selectedRopeId = ropeColors[0].id;
+        let selectedRopeMeters = 50;
+        let cart = [];
+
+        function formatARS(amount) {
+            return '$' + amount.toLocaleString('es-AR');
+        }
+
+        // ======================================================
+        // 4. HERO Y CATÁLOGO FILTRABLE
+        // ======================================================
+        function renderHeroPreviews() {
+            document.getElementById('hero-svg-1').innerHTML = pieceSvgs.capelina;
+            document.getElementById('hero-svg-2').innerHTML = pieceSvgs.cesta;
+            document.getElementById('hero-svg-3').innerHTML = pieceSvgs.plato;
+        }
+
+        function selectCatalogCategory(category, pieceSub = null) {
+            activeMainCategory = category;
+            if (pieceSub) {
+                activePieceSubfilter = pieceSub;
+            } else if (category !== 'accesorios') {
+                activePieceSubfilter = 'all';
+            }
+
+            document.querySelectorAll('.main-cat-btn').forEach(btn => {
+                const isSelected = btn.dataset.mainCat === activeMainCategory;
+                btn.className = isSelected
+                    ? 'main-cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-charcoal text-sand shadow-xs transition cursor-pointer'
+                    : 'main-cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-creamCard text-charcoal border border-warmBeige hover:border-terracotta transition cursor-pointer';
+            });
+
+            const subBar = document.getElementById('subfilter-bar');
+            if (activeMainCategory === 'accesorios') {
+                subBar.classList.remove('hidden');
+                subBar.classList.add('flex');
+            } else {
+                subBar.classList.add('hidden');
+                subBar.classList.remove('flex');
+            }
+
+            syncSubfilterButtons();
+            renderCatalogGrid();
+
+            if (pieceSub) {
+                document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function setPieceSubfilter(sub) {
+            activePieceSubfilter = sub;
+            syncSubfilterButtons();
+            renderCatalogGrid();
+        }
+
+        function syncSubfilterButtons() {
+            document.querySelectorAll('.sub-cat-btn').forEach(btn => {
+                const active = btn.dataset.sub === activePieceSubfilter;
+                btn.className = active
+                    ? 'sub-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-terracotta text-white transition cursor-pointer'
+                    : 'sub-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sand text-charcoal border border-warmBeige hover:border-terracotta transition cursor-pointer';
+            });
+        }
+
+        function buildCatalogEntries() {
+            const entries = [];
+
+            const pieces = activePieceSubfilter === 'all'
+                ? accessoryItems
+                : accessoryItems.filter(item => item.pieceType === activePieceSubfilter);
+
+            pieces.forEach(p => {
+                entries.push({
+                    kind: 'accesorio',
+                    id: p.id,
+                    title: p.name,
+                    tag: p.pieceLabel,
+                    description: p.description,
+                    price: p.price,
+                    variants: p.colors,
+                    svg: p.svg
+                });
+            });
+
+            coursesData.forEach(c => {
+                entries.push({
+                    kind: 'curso',
+                    id: c.id,
+                    title: c.title,
+                    tag: 'Curso • ' + c.level,
+                    description: c.summary,
+                    price: c.price,
+                    variants: ['Acceso Online'],
+                    svg: `<div class="w-full h-full flex flex-col items-center justify-center p-5 text-center bg-[#F4EFE4]"><span class="px-3 py-1 rounded-full bg-olive/15 text-oliveDark text-[11px] font-bold mb-2">${c.duration}</span><span class="font-serif text-xl font-bold text-charcoal">Academia Trama</span><span class="text-xs text-mutedBrown mt-1">Paso a paso en video</span></div>`
+                });
+            });
+
+            ropeColors.forEach(r => {
+                entries.push({
+                    kind: 'soga',
+                    id: r.id,
+                    title: `Soga Algodón ${r.name}`,
+                    tag: `Soga ${r.thickness}`,
+                    description: r.desc,
+                    price: r.price50,
+                    price100: r.price100,
+                    variants: ['50 metros', '100 metros'],
+                    svg: `<div class="w-full h-full flex items-center justify-center p-4"><svg viewBox="0 0 140 100" class="w-32 h-24"><rect x="20" y="22" width="100" height="56" rx="14" fill="${r.hex}" stroke="${r.border}" stroke-width="2.5"/><rect x="55" y="19" width="30" height="62" fill="#E6DEC8" stroke="#B8AC92" stroke-width="1"/></svg></div>`
+                });
+            });
+
+            if (activeMainCategory === 'todos') return entries;
+            return entries.filter(e => e.kind === activeMainCategory);
+        }
+
+        function renderCatalogGrid() {
+            const list = buildCatalogEntries();
+            const grid = document.getElementById('catalog-grid');
+            const label = document.getElementById('catalog-count-label');
+            label.textContent = `${list.length} ${list.length === 1 ? 'resultado' : 'resultados'}`;
+
+            grid.innerHTML = list.map((item, idx) => {
+                const selectId = `cat-var-${item.kind}-${item.id}-${idx}`;
+                const priceId = `cat-price-${item.kind}-${item.id}-${idx}`;
+                return `
+                    <article class="bg-creamCard rounded-3xl border border-warmBeige overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col justify-between animate-fade-in">
+                        <div>
+                            <div class="bg-sand/80 aspect-[4/3] border-b border-warmBeige/70 flex items-center justify-center relative">
+                                <span class="absolute top-3 left-3 bg-creamCard/95 border border-warmBeige text-charcoal text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                                    ${item.tag}
+                                </span>
+                                ${item.svg}
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <h3 class="font-serif text-xl font-bold text-charcoal leading-snug">${item.title}</h3>
+                                <p class="text-xs text-mutedBrown leading-relaxed">${item.description}</p>
+                                ${item.variants.length > 1 ? `
+                                    <div class="pt-1">
+                                        <label class="block text-[11px] font-semibold text-charcoal mb-1">Opción:</label>
+                                        <select id="${selectId}" onchange="handleCatalogVariantChange('${item.kind}', '${item.id}', '${selectId}', '${priceId}')" class="w-full text-xs bg-sand border border-warmBeige rounded-xl px-3 py-2 text-charcoal focus:outline-none focus:border-terracotta">
+                                            ${item.variants.map(v => `<option value="${v}">${v}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <div class="p-5 pt-0 space-y-3">
+                            <div class="pt-3 border-t border-warmBeige/70 flex items-baseline justify-between">
+                                <span id="${priceId}" class="text-lg font-bold text-charcoal">${formatARS(item.price)}</span>
+                                <span class="text-[11px] text-olive font-medium">3 cuotas</span>
+                            </div>
+                            <button type="button" onclick="addCatalogEntryToCart('${item.kind}', '${item.id}', '${selectId}')" class="w-full py-2.5 px-4 rounded-full bg-charcoal hover:bg-terracotta text-sand text-xs font-semibold transition cursor-pointer">
+                                Agregar al carrito
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function handleCatalogVariantChange(kind, id, selectId, priceId) {
+            if (kind !== 'soga') return;
+            const rope = ropeColors.find(r => r.id === id);
+            if (!rope) return;
+            const chosen = document.getElementById(selectId).value;
+            const price = chosen.includes('100') ? rope.price100 : rope.price50;
+            document.getElementById(priceId).textContent = formatARS(price);
+        }
+
+        function addCatalogEntryToCart(kind, id, selectId) {
+            const selectEl = document.getElementById(selectId);
+            const selectedOption = selectEl ? selectEl.value : null;
+
+            if (kind === 'accesorio') {
+                const item = accessoryItems.find(p => p.id === id);
+                const variant = selectedOption || item.colors[0];
+                addToCart({
+                    key: `acc-${item.id}-${variant}`,
+                    name: item.name,
+                    detail: `Color: ${variant}`,
+                    price: item.price,
+                    type: 'Cestería'
+                });
+            } else if (kind === 'curso') {
+                const course = coursesData.find(c => c.id === id);
+                addToCart({
+                    key: `cur-${course.id}`,
+                    name: course.title,
+                    detail: 'Curso Online • Acceso inmediato',
+                    price: course.price,
+                    type: 'Curso'
+                });
+            } else if (kind === 'soga') {
+                const rope = ropeColors.find(r => r.id === id);
+                const meters = selectedOption && selectedOption.includes('100') ? 100 : 50;
+                const price = meters === 100 ? rope.price100 : rope.price50;
+                addToCart({
+                    key: `soga-${rope.id}-${meters}m`,
+                    name: `Soga Algodón ${rope.name} (${rope.thickness})`,
+                    detail: `Rollo x ${meters} metros`,
+                    price: price,
+                    type: 'Soga'
+                });
+            }
+        }
+
+        // ======================================================
+        // 5. SECCIÓN CURSOS ("ACADEMIA TRAMA") + TEMARIO MODAL
+        // ======================================================
+        function renderCoursesSection() {
+            const grid = document.getElementById('courses-grid');
+            grid.innerHTML = coursesData.map(course => `
+                <article class="bg-creamCard rounded-3xl border border-warmBeige p-6 shadow-xs hover:shadow-xl transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-olive/15 text-oliveDark text-xs font-bold">${course.level}</span>
+                            <span class="text-xs font-semibold text-mutedBrown">${course.duration}</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal leading-tight mb-2">${course.title}</h3>
+                        <p class="text-xs sm:text-sm text-mutedBrown leading-relaxed mb-4">${course.summary}</p>
+                        <button type="button" onclick="openSyllabusModal('${course.id}')" class="text-xs font-bold text-terracotta hover:underline inline-flex items-center gap-1 mb-5 cursor-pointer">
+                            <span>Ver temario completo</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+
+                    <div class="pt-4 border-t border-warmBeige space-y-3">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-2xl font-bold text-charcoal">${formatARS(course.price)}</span>
+                            <span class="text-[11px] font-semibold text-olive">Acceso ilimitado</span>
+                        </div>
+                        <button type="button" onclick="addToCart({ key: 'cur-${course.id}', name: '${course.title.replace(/'/g, "\\'")}', detail: 'Curso Online • Acceso inmediato', price: ${course.price}, type: 'Curso' })" class="w-full py-3 rounded-full bg-olive hover:bg-oliveDark text-white text-xs font-bold transition cursor-pointer">
+                            Inscribirme al Curso
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openSyllabusModal(courseId) {
+            const course = coursesData.find(c => c.id === courseId);
+            if (!course) return;
+
+            document.getElementById('syllabus-content').innerHTML = `
+                <span class="text-xs font-bold uppercase tracking-wider text-olive">Temario del Curso • ${course.level}</span>
+                <h3 class="font-serif text-3xl font-bold text-charcoal leading-tight">${course.title}</h3>
+                <p class="text-xs text-mutedBrown">${course.duration} • ${course.summary}</p>
+                <div class="bg-sand rounded-2xl border border-warmBeige p-4 space-y-2.5">
+                    <p class="text-xs font-bold text-charcoal uppercase tracking-wider">Contenidos:</p>
+                    <ul class="space-y-2 text-xs sm:text-sm text-charcoal">
+                        ${course.syllabus.map(mod => `<li class="flex items-start gap-2"><span class="text-terracotta font-bold">•</span><span>${mod}</span></li>`).join('')}
+                    </ul>
+                </div>
+                <div class="flex items-center justify-between pt-2">
+                    <span class="text-2xl font-bold text-charcoal">${formatARS(course.price)}</span>
+                    <button type="button" onclick="closeSyllabusModal(); addToCart({ key: 'cur-${course.id}', name: '${course.title.replace(/'/g, "\\'")}', detail: 'Curso Online • Acceso inmediato', price: ${course.price}, type: 'Curso' })" class="px-6 py-3 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs font-bold transition cursor-pointer">
+                        Agregar Curso al Carrito
+                    </button>
+                </div>
+            `;
+
+            const modal = document.getElementById('syllabus-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSyllabusModal() {
+            const modal = document.getElementById('syllabus-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ======================================================
+        // 6. SECCIÓN SOGAS DE ALGODÓN (SWATCHES + VISTA PREVIA)
+        // ======================================================
+        function renderRopeSwatches() {
+            const grid = document.getElementById('rope-swatches-grid');
+            grid.innerHTML = ropeColors.map(rope => {
+                const active = rope.id === selectedRopeId;
+                return `
+                    <button type="button" onclick="selectRopeColor('${rope.id}')" class="text-left p-4 rounded-2xl border transition flex items-center gap-3.5 cursor-pointer ${active ? 'bg-creamCard border-terracotta ring-2 ring-terracotta/25 shadow-sm' : 'bg-creamCard/80 border-warmBeige hover:border-charcoal/40'}">
+                        <span class="w-11 h-11 rounded-full shrink-0 border-2 shadow-inner" style="background-color: ${rope.hex}; border-color: ${rope.border}"></span>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-serif text-lg font-bold text-charcoal truncate">${rope.name}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sand border border-warmBeige text-mutedBrown shrink-0">${rope.thickness}</span>
+                            </div>
+                            <p class="text-xs text-mutedBrown truncate">${rope.desc}</p>
+                            <p class="text-xs font-bold text-charcoal mt-1">${formatARS(selectedRopeMeters === 100 ? rope.price100 : rope.price50)} <span class="font-normal text-mutedBrown">/ ${selectedRopeMeters}m</span></p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectRopeColor(ropeId) {
+            selectedRopeId = ropeId;
+            updateRopeLivePreview();
+            renderRopeSwatches();
+        }
+
+        function setRopeLength(meters) {
+            selectedRopeMeters = meters;
+            const btn50 = document.getElementById('length-btn-50');
+            const btn100 = document.getElementById('length-btn-100');
+
+            if (meters === 50) {
+                btn50.className = 'py-2.5 px-4 rounded-xl text-xs font-bold bg-charcoal text-sand border border-charcoal transition cursor-pointer';
+                btn100.className = 'py-2.5 px-4 rounded-xl text-xs font-bold bg-sand text-charcoal border border-warmBeige hover:border-terracotta transition cursor-pointer';
+            } else {
+                btn100.className = 'py-2.5 px-4 rounded-xl text-xs font-bold bg-charcoal text-sand border border-charcoal transition cursor-pointer';
+                btn50.className = 'py-2.5 px-4 rounded-xl text-xs font-bold bg-sand text-charcoal border border-warmBeige hover:border-terracotta transition cursor-pointer';
+            }
+
+            updateRopeLivePreview();
+            renderRopeSwatches();
+        }
+
+        function updateRopeLivePreview() {
+            const rope = ropeColors.find(r => r.id === selectedRopeId) || ropeColors[0];
+            const strokeWidth = rope.thickness === '8mm' ? '11' : '8.5';
+
+            const s1 = document.getElementById('preview-spiral-1');
+            const s2 = document.getElementById('preview-spiral-2');
+            const s3 = document.getElementById('preview-spiral-3');
+
+            [s1, s2, s3].forEach(el => {
+                el.setAttribute('stroke', rope.hex);
+                el.setAttribute('stroke-width', strokeWidth);
+            });
+
+            document.getElementById('rope-preview-name').textContent = rope.name;
+            document.getElementById('rope-preview-desc').textContent = rope.desc;
+            document.getElementById('rope-preview-code').textContent = `Espesor ${rope.thickness} • Rollo ${selectedRopeMeters}m`;
+
+            const price = selectedRopeMeters === 100 ? rope.price100 : rope.price50;
+            document.getElementById('rope-preview-price').textContent = formatARS(price);
+        }
+
+        function addSelectedRopeToCart() {
+            const rope = ropeColors.find(r => r.id === selectedRopeId) || ropeColors[0];
+            const price = selectedRopeMeters === 100 ? rope.price100 : rope.price50;
+            addToCart({
+                key: `soga-${rope.id}-${selectedRopeMeters}m`,
+                name: `Soga Algodón ${rope.name} (${rope.thickness})`,
+                detail: `Rollo x ${selectedRopeMeters} metros`,
+                price: price,
+                type: 'Soga'
+            });
+        }
+
+        // ======================================================
+        // 7. CARRITO LATERAL Y CHECKOUT SIMULADO
+        // ======================================================
+        function addToCart(item) {
+            const found = cart.find(i => i.key === item.key);
+            if (found) {
+                found.qty += 1;
+            } else {
+                cart.push({ ...item, qty: 1 });
+            }
+            updateCartView();
+            showToast(`Agregado: ${item.name}`);
+        }
+
+        function changeCartQty(key, delta) {
+            const idx = cart.findIndex(i => i.key === key);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartView();
+        }
+
+        function removeCartItem(key) {
+            cart = cart.filter(i => i.key !== key);
+            updateCartView();
+        }
+
+        function updateCartView() {
+            const totalUnits = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const transferPrice = Math.round(subtotal * 0.85);
+
+            document.getElementById('cart-badge').textContent = totalUnits;
+            document.getElementById('drawer-count').textContent = `${totalUnits} ${totalUnits === 1 ? 'ítem' : 'ítems'}`;
+
+            const bar = document.getElementById('free-shipping-bar');
+            const shipText = document.getElementById('free-shipping-text');
+            const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_MIN) * 100));
+            bar.style.width = `${pct}%`;
+
+            if (subtotal === 0) {
+                shipText.innerHTML = `Envío gratis en compras superiores a <strong>${formatARS(FREE_SHIPPING_MIN)}</strong>`;
+            } else if (subtotal >= FREE_SHIPPING_MIN) {
+                shipText.innerHTML = `¡Tenés <strong>Envío Gratis</strong> a todo el país!`;
+            } else {
+                shipText.innerHTML = `Te faltan <strong>${formatARS(FREE_SHIPPING_MIN - subtotal)}</strong> para <strong>Envío Gratis</strong>`;
+            }
+
+            const container = document.getElementById('cart-items-container');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            if (cart.length === 0) {
+                checkoutBtn.disabled = true;
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-2">
+                        <p class="font-serif text-xl font-bold text-charcoal">Tu carrito está vacío</p>
+                        <p class="text-xs text-mutedBrown max-w-xs">Sumá piezas de cestería, cursos online o sogas de algodón para comenzar.</p>
+                    </div>
+                `;
+            } else {
+                checkoutBtn.disabled = false;
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-creamCard p-3.5 rounded-2xl border border-warmBeige flex items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">${item.type}</span>
+                            <h4 class="font-serif text-base font-bold text-charcoal truncate">${item.name}</h4>
+                            <p class="text-xs text-mutedBrown">${item.detail}</p>
+                            <p class="text-sm font-bold text-charcoal mt-1">${formatARS(item.price * item.qty)}</p>
+                        </div>
+                        <div class="flex flex-col items-end gap-1.5">
+                            <button type="button" onclick="removeCartItem('${item.key}')" class="text-xs text-mutedBrown hover:text-terracotta cursor-pointer" aria-label="Eliminar ítem">✕</button>
+                            <div class="flex items-center rounded-full border border-warmBeige bg-sand">
+                                <button type="button" onclick="changeCartQty('${item.key}', -1)" class="w-7 h-7 flex items-center justify-center font-bold text-charcoal hover:text-terracotta cursor-pointer">-</button>
+                                <span class="px-2 text-xs font-bold text-charcoal">${item.qty}</span>
+                                <button type="button" onclick="changeCartQty('${item.key}', 1)" class="w-7 h-7 flex items-center justify-center font-bold text-charcoal hover:text-terracotta cursor-pointer">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('cart-subtotal').textContent = formatARS(subtotal);
+            document.getElementById('cart-transfer-price').textContent = formatARS(transferPrice);
+            document.getElementById('cart-total').textContent = formatARS(subtotal);
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    drawer.classList.remove('translate-x-full');
+                }, 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function openCheckoutModal() {
+            toggleCart();
+            document.getElementById('checkout-form-view').classList.remove('hidden');
+            document.getElementById('checkout-success-view').classList.add('hidden');
+            refreshCheckoutTotals();
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function refreshCheckoutTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const payInput = document.querySelector('input[name="checkout-pay"]:checked');
+            const isTransfer = payInput ? payInput.value === 'transfer' : true;
+            const onlyCourses = cart.length > 0 && cart.every(i => i.type === 'Curso');
+
+            let shipping = 6500;
+            if (onlyCourses || subtotal >= FREE_SHIPPING_MIN || subtotal === 0) {
+                shipping = 0;
+            }
+
+            const discounted = isTransfer ? Math.round(subtotal * 0.85) : subtotal;
+            document.getElementById('checkout-shipping-label').textContent = shipping === 0 ? 'Gratis' : formatARS(shipping);
+            document.getElementById('checkout-total-label').textContent = formatARS(discounted + shipping);
+        }
+
+        function submitSimulatedOrder(event) {
+            event.preventDefault();
+            const code = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('checkout-order-code').textContent = `#TA-${code}`;
+            document.getElementById('checkout-form-view').classList.add('hidden');
+            document.getElementById('checkout-success-view').classList.remove('hidden');
+        }
+
+        function resetAfterOrder() {
+            cart = [];
+            updateCartView();
+            closeCheckoutModal();
+        }
+
+        // ======================================================
+        // 8. MODALES AUXILIARES, MENÚ Y TOAST
+        // ======================================================
+        function openPublishModal() {
+            const modal = document.getElementById('publish-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePublishModal() {
+            const modal = document.getElementById('publish-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyShareHelper() {
+            const input = document.getElementById('share-link-input');
+            input.select();
+            input.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('Referencia copiada al portapapeles');
+            } catch (err) {
+                showToast('Seleccioná el texto para copiar');
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // Inicialización
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHeroPreviews();
+            renderCatalogGrid();
+            renderCoursesSection();
+            renderRopeSwatches();
+            updateRopeLivePreview();
+            updateCartView();
+        });
+    </script>
+</body>
+</html>
